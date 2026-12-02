@@ -655,11 +655,27 @@
 					<cell type="field" id="4" name="middleInitial" uitype="text" colspan="3"/>
 				</row>
 				<row>
+					<cell type="label" labelfor="19"/>
+					<cell type="field" id="19" uitype="plugin" name="this" initialize="name=PartialDateUI;df=dateOfBirth;tp=dateOfBirthPrecision" uifieldformatter="Date" colspan="5"/>
+					<cell type="label" labelfor="20"/>
+					<cell type="field" id="20" uitype="plugin" name="this" initialize="name=PartialDateUI;df=dateOfDeath;tp=dateOfDeathPrecision" uifieldformatter="Date"/>
+				</row>
+				<row>
 					<cell type="label" labelfor="8"/>
 					<cell type="field" id="8" name="abbreviation" uitype="text"/>
 					<cell type="label" labelfor="7"/>
 					<cell type="field" id="7" name="email" uitype="text" colspan="9"/>
 					<cell type="field" id="mailto" name="this" uitype="plugin" initialize="name=WebLinkButton;weblink=MailTo;icon=EMail;watch=7"/>
+				</row>
+				<row>
+					<cell type="label" labelfor="jt"/>
+					<cell type="field" id="jt" name="jobTitle" uitype="text" colspan="5"/>
+					<cell type="label" labelfor="aurl"/>
+					<cell type="field" id="aurl" name="url" uitype="text" colspan="9"/>
+				</row>
+				<row>
+					<cell type="label" labelfor="arem"/>
+					<cell type="field" id="arem" name="remarks" uitype="textareabrief" rows="3" colspan="17"/>
 				</row>
 				<row>
 					<cell type="panel" colspan="19">
@@ -1076,6 +1092,12 @@
 					<cell type="field" id="18" name="journal" uitype="querycbx" initialize="name=Journal;title=Journal" colspan="5"/>
 					<cell type="label" labelfor="7"/>
 					<cell type="field" id="7" name="libraryNumber" uitype="text"/>
+				</row>
+				<row>
+					<cell type="label" labelfor="doi"/>
+					<cell type="field" id="doi" name="doi" uitype="text" colspan="5"/>
+					<cell type="label" labelfor="rwurl"/>
+					<cell type="field" id="rwurl" name="url" uitype="text"/>
 				</row>
 				<row>
 					<cell type="subview" viewname="Authors" id="10" name="authors" initialize="name=Agent" colspan="12" rows="3"/>
@@ -1681,6 +1703,18 @@
 					<cell type="label" labelfor="definitionItem"/>
 					<cell type="field" id="definitionItem" uitype="combobox" name="definitionItem"/>
 					<cell type="field" id="isAccepted" uitype="checkbox" name="isAccepted" default="true" isrequired="true"/>
+				</row>
+				<row>
+					<cell type="label" labelfor="commonName"/>
+					<cell type="field" id="commonName" uitype="text" name="commonName" colspan="3"/>
+				</row>
+				<row>
+					<cell type="label" labelfor="geoText1"/>
+					<cell type="field" id="geoText1" uitype="text" name="text1" colspan="3"/>
+				</row>
+				<row>
+					<cell type="label" labelfor="geoText2"/>
+					<cell type="field" id="geoText2" uitype="textareabrief" rows="2" name="text2" colspan="3"/>
 				</row>
 				<row>
 					<cell type="label" labelfor="acceptedParent"/>

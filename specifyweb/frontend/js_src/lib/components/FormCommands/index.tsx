@@ -16,7 +16,6 @@ import { ErrorBoundary } from '../Errors/ErrorBoundary';
 import type { UiCommands } from '../FormParse/commands';
 import { LoanReturn } from '../Interactions/LoanReturn';
 import { Dialog } from '../Molecules/Dialog';
-import { ReportsView } from '../Reports';
 import { ShowLoansCommand } from './ShowTransactions';
 
 export function GenerateLabel({
@@ -28,8 +27,6 @@ export function GenerateLabel({
   readonly id: string | undefined;
   readonly label: LocalizedString | undefined;
 }): JSX.Element | null {
-  const [runReport, handleRunReport, handleHideReport] = useBooleanState();
-
   const isDisabled = resource.isNew() || !Boolean(resource.get('id'));
   return (
     <>
@@ -37,18 +34,14 @@ export function GenerateLabel({
         disabled={isDisabled}
         id={id}
         title={isDisabled ? formsText.saveRecordFirst() : undefined}
-        onClick={handleRunReport}
+        onClick={(): void => {
+          const id = resource.get('id');
+          if (typeof id === 'number' || typeof id === 'string')
+            globalThis.open(`/lecb/labels/?ids=${id}`, '_blank', 'noopener');
+        }}
       >
         {label}
       </Button.Small>
-      {runReport ? (
-        <ReportsView
-          autoSelectSingle
-          resourceId={resource.get('id')}
-          table={resource.specifyTable}
-          onClose={handleHideReport}
-        />
-      ) : undefined}
     </>
   );
 }

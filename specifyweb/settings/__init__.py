@@ -263,7 +263,9 @@ SPECIFY_APPS  = [
     'specifyweb.backend.bulk_copy',
     'specifyweb.backend.series',
     'specifyweb.backend.delete_blockers',
-    'specifyweb.backend.table_rows'
+    'specifyweb.backend.table_rows',
+    'specifyweb.backend.catalogue_of_life',
+    'specifyweb.backend.lecb',
 ]
 
 INSTALLED_APPS = (

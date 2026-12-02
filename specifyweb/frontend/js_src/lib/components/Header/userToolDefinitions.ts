@@ -1,4 +1,5 @@
 import { batchIdentifyText } from '../../localization/batchIdentify';
+import { catalogueOfLifeText } from '../../localization/catalogueOfLife';
 import { commonText } from '../../localization/common';
 import { headerText } from '../../localization/header';
 import { preferencesText } from '../../localization/preferences';
@@ -153,6 +154,20 @@ const rawUserTools = ensure<IR<IR<Omit<MenuItem, 'name'>>>>()({
       enabled: () =>
         hasTablePermission('CollectionObject', 'read') &&
         hasTablePermission('Determination', 'create'),
+    },
+    catalogueOfLife: {
+      title: catalogueOfLifeText.catalogueOfLife(),
+      url: '/specify/overlay/catalogue-of-life/',
+      icon: icons.globe,
+      enabled: () =>
+        hasTablePermission('Taxon', 'read') &&
+        hasTablePermission('Taxon', 'create'),
+    },
+    printLabels: {
+      title: catalogueOfLifeText.printLabels(),
+      url: '/specify/overlay/print-labels/',
+      icon: icons.documentReport,
+      enabled: () => hasTablePermission('CollectionObject', 'read'),
     },
   },
   [headerText.documentation()]: {

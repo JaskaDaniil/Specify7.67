@@ -527,6 +527,77 @@
           "version": 0
         }
       ]
+    },
+    {
+      "name": "Substrate",
+      "issystem": false,
+      "type": 0,
+      "readonly": false,
+      "sizelimit": -1,
+      "items": [
+        { "title": "on soil", "value": "on soil" },
+        { "title": "on sand", "value": "on sand" },
+        { "title": "on peat", "value": "on peat" },
+        { "title": "on rock", "value": "on rock" },
+        { "title": "on calcareous rock", "value": "on calcareous rock" },
+        { "title": "on decaying wood", "value": "on decaying wood" },
+        { "title": "on plant debris", "value": "on plant debris" },
+        { "title": "on dung", "value": "on dung" },
+        { "title": "on artificial substrate", "value": "on artificial substrate" },
+        { "title": "in water", "value": "in water" },
+        { "title": "on another organism", "value": "on another organism" },
+        { "title": "on tree trunk", "value": "on tree trunk" },
+        { "title": "on bark", "value": "on bark" },
+        { "title": "on branches", "value": "on branches" },
+        { "title": "on leaves", "value": "on leaves" },
+        { "title": "on mosses", "value": "on mosses" },
+        { "title": "on lichens", "value": "on lichens" },
+        { "title": "on fungi", "value": "on fungi" }
+      ]
+    },
+    {
+      "name": "DuplicateHerbaria",
+      "issystem": false,
+      "type": 0,
+      "readonly": false,
+      "sizelimit": -1,
+      "items": [
+        { "title": "LE — Komarov Botanical Institute, St Petersburg", "value": "LE" },
+        { "title": "MW — Moscow State University", "value": "MW" },
+        { "title": "MHA — Main Botanical Garden, Moscow", "value": "MHA" },
+        { "title": "PZV — Petrozavodsk State University", "value": "PZV" },
+        { "title": "PTZ — Karelian Research Centre, Petrozavodsk", "value": "PTZ" },
+        { "title": "KPABG — Polar-Alpine Botanical Garden, Kirovsk", "value": "KPABG" },
+        { "title": "SYKO — Institute of Biology, Syktyvkar", "value": "SYKO" },
+        { "title": "NS — Central Siberian Botanical Garden, Novosibirsk", "value": "NS" },
+        { "title": "TK — Tomsk State University", "value": "TK" },
+        { "title": "VLA — Botanical Garden-Institute, Vladivostok", "value": "VLA" },
+        { "title": "KW — Kholodny Institute of Botany, Kyiv", "value": "KW" },
+        { "title": "H — University of Helsinki", "value": "H" },
+        { "title": "TUR — University of Turku", "value": "TUR" },
+        { "title": "OULU — University of Oulu", "value": "OULU" },
+        { "title": "TU — University of Tartu", "value": "TU" },
+        { "title": "UPS — Uppsala University", "value": "UPS" },
+        { "title": "S — Swedish Museum of Natural History", "value": "S" },
+        { "title": "O — University of Oslo", "value": "O" },
+        { "title": "B — Botanic Garden Berlin", "value": "B" },
+        { "title": "K — Royal Botanic Gardens, Kew", "value": "K" },
+        { "title": "P — Muséum national d'Histoire naturelle, Paris", "value": "P" }
+      ]
+    },
+    {
+      "name": "LECBCollectionType",
+      "issystem": false,
+      "type": 0,
+      "readonly": false,
+      "sizelimit": -1,
+      "items": [
+        { "title": "Herbarium of vascular plants / Гербарий сосудистых растений (LECB)", "value": "Herbarium of vascular plants" },
+        { "title": "Bryological herbarium / Гербарий мхов (LECB B)", "value": "Bryological herbarium" },
+        { "title": "Phycological collection / Альгологическая коллекция (LECB A)", "value": "Phycological collection" },
+        { "title": "Mycological collection / Микологическая коллекция (LECB F)", "value": "Mycological collection" },
+        { "title": "Lichenological collection / Лихенологическая коллекция (LECB L)", "value": "Lichenological collection" }
+      ]
     }
   ]
 }

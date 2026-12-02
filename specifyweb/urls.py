@@ -30,6 +30,8 @@ from specifyweb.backend.bulk_copy import urls as bulk_copy_urls
 from specifyweb.backend.series import urls as series_urls
 from specifyweb.backend.delete_blockers import urls as delete_blockers_urls
 from specifyweb.backend.table_rows import urls as table_rows_urls
+from specifyweb.backend.catalogue_of_life import urls as catalogue_of_life_urls
+from specifyweb.backend.lecb import urls as lecb_urls
 
 # print(get_resolver().reverse_dict.keys()) # Use for debugging urls
 
@@ -81,5 +83,7 @@ urlpatterns = [
     path('bulk_copy/', include(bulk_copy_urls)),
     path('series/', include(series_urls)),
     path('delete_blockers/', include(delete_blockers_urls)),
-    path('table_rows/', include(table_rows_urls))
+    path('table_rows/', include(table_rows_urls)),
+    path('catalogue_of_life/', include(catalogue_of_life_urls)),
+    path('lecb/', include(lecb_urls)),
 ]

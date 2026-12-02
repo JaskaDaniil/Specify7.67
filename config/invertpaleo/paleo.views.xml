@@ -155,6 +155,21 @@
             </altviews>
         </view>
         
+
+        <view name="Exsiccata" class="edu.ku.brc.specify.datamodel.Exsiccata" resourcelabels="false" isexternal="true">
+            <desc><![CDATA[Exsiccata (replicated collection).]]></desc>
+            <altviews>
+                <altview name="Exsiccata View" viewdef="Exsiccata" mode="view"/>
+                <altview name="Exsiccata Edit" viewdef="Exsiccata" mode="edit" default="true"/>
+            </altviews>
+        </view>
+        <view name="ExsiccataItem" class="edu.ku.brc.specify.datamodel.ExsiccataItem" resourcelabels="false">
+            <desc><![CDATA[Exsiccata item.]]></desc>
+            <altviews>
+                <altview name="ExsiccataItem View" viewdef="ExsiccataItem" mode="view"/>
+                <altview name="ExsiccataItem Edit" viewdef="ExsiccataItem" mode="edit" default="true"/>
+            </altviews>
+        </view>
     </views>
     
     
@@ -202,6 +217,24 @@
                     <cell type="subview" viewname="Preparation" id="8" name="preparations" defaulttype="table" rows="3" colspan="14"/>
                 </row>
                 <row>
+                    <cell type="separator" label="Herbarium data" colspan="14"/>
+                </row>
+                <row>
+                    <cell type="label" labelfor="dup"/>
+                    <cell type="field" id="dup" name="text3" uitype="combobox" colspan="5"/>
+                </row>
+                <row>
+                    <cell type="label" labelfor="lbl"/>
+                    <cell type="field" id="lbl" name="text4" uitype="textareabrief" rows="3" colspan="12"/>
+                </row>
+                <row>
+                    <cell type="label" labelfor="corem"/>
+                    <cell type="field" id="corem" name="remarks" uitype="textareabrief" rows="2" colspan="12"/>
+                </row>
+                <row>
+                    <cell type="subview" viewname="ExsiccataItem" id="exsiccata" name="exsiccataItems" colspan="14" rows="3"/>
+                </row>
+                <row>
                     <cell type="subview" id="7" name="collectionObjectCitations" viewname="CollectionObjectCitation" colspan="14"/>                    
                 </row>
                 <row>
@@ -232,8 +265,7 @@
 								<cell type="field" id="guid" name="guid" uitype="text" colspan="3" readonly="true"/>
 							</row>
                             <row>
-                                <cell type="field" id="113" uitype="checkbox" name="generateLabelChk" label="Generate Label on Save" ignore="true" default="true" initialize="visible=false" colspan="3"/>
-                                <cell type="command" id="114" name="generateLabelBtn" label="Generate Label" ignore="true" default="true" initialize="visible=false;align=right"/>
+                                <cell type="command" id="114" name="generateLabelBtn" label="Print label" initialize="align=right" colspan="3"/>
                             </row>
                         </rows>
                     </cell>
@@ -510,6 +542,17 @@
                     <cell type="field" id="4" name="locality" uitype="querycbx" initialize="name=Locality;title=Locality;clonebtn=true" colspan="10"/> 
                 </row>
                 <row>
+                    <cell type="label" labelfor="vl"/>
+                    <cell type="field" id="vl" name="verbatimLocality" uitype="textareabrief" rows="2" colspan="10"/>
+                </row>
+                <row>
+                    <cell type="subview" viewname="LECBCollectingInfo" id="lecbinfo" name="collectingEventAttribute" colspan="12"/>
+                </row>
+                <row>
+                    <cell type="label" labelfor="trip"/>
+                    <cell type="field" id="trip" name="collectingTrip" uitype="querycbx" initialize="name=CollectingTrip;title=CollectingTrip" colspan="10"/>
+                </row>
+                <row>
                     <cell type="label" labelfor="6"/>
                     <cell type="field" id="6" name="remarks" uitype="textareabrief" rows="2" colspan="10"/>
                 </row>
@@ -553,6 +596,17 @@
                 <row>
                     <cell type="label" labelfor="4"/>
                     <cell type="field" id="4" name="locality" uitype="querycbx" initialize="name=Locality;title=Locality;clonebtn=true" colspan="10"/> 
+                </row>
+                <row>
+                    <cell type="label" labelfor="vl"/>
+                    <cell type="field" id="vl" name="verbatimLocality" uitype="textareabrief" rows="2" colspan="10"/>
+                </row>
+                <row>
+                    <cell type="subview" viewname="LECBCollectingInfo" id="lecbinfo" name="collectingEventAttribute" colspan="12"/>
+                </row>
+                <row>
+                    <cell type="label" labelfor="trip"/>
+                    <cell type="field" id="trip" name="collectingTrip" uitype="querycbx" initialize="name=CollectingTrip;title=CollectingTrip" colspan="10"/>
                 </row>
                 <row>
                     <cell type="label" labelfor="6"/>
@@ -1302,5 +1356,55 @@
             </rows>
         </viewdef>
        
+        
+        <viewdef
+            type="form"
+            name="Exsiccata"
+            class="edu.ku.brc.specify.datamodel.Exsiccata"
+            gettable="edu.ku.brc.af.ui.forms.DataGetterForObj"
+            settable="edu.ku.brc.af.ui.forms.DataSetterForObj">
+           
+            <desc><![CDATA[Form for ExsiccataItem]]></desc>
+           <columnDef>p,2px,p,p:g</columnDef>
+            <rowDef auto="true" sep="2px" cell="p"/>
+               
+            <rows>
+                <row>
+                     <cell type="label" labelfor="1"/>
+                     <cell type="field" id="1" name="title"  uitype="text"/>
+                </row>
+                <row>
+                     <cell type="label" labelfor="referenceWork"/>
+                     <cell type="field" id="referenceWork" uitype="querycbx" initialize="name=ReferenceWork" name="referenceWork"/>
+                </row>
+                
+            </rows>
+        </viewdef>
+ 
+        <viewdef
+            type="form"
+            name="ExsiccataItem"
+            class="edu.ku.brc.specify.datamodel.ExsiccataItem"
+            gettable="edu.ku.brc.af.ui.forms.DataGetterForObj"
+            settable="edu.ku.brc.af.ui.forms.DataSetterForObj">
+           
+            <desc><![CDATA[Form for ExsiccataItem]]></desc>
+            <!--columnDef>p,2px,p,2px,100px,2px,p,2px,100px,2px,100px,p:g</columnDef-->
+            <columnDef>p,2px,100px,2px,p,2px,100px,2px,p,p:g</columnDef>
+            <rowDef auto="true" sep="2px" cell="p"/>
+               
+            <rows>
+                 <row>
+                     <cell type="label" labelfor="exsiccata"/>
+                      <cell type="field" id="exsiccata" name="exsiccata" uitype="querycbx" initialize="name=Exsiccata"  colspan="5"/>
+                 </row>
+                 <row>
+                     <cell type="label" labelfor="1"/>
+                     <cell type="field" id="1" name="fascicle" uitype="text"/>
+                     <cell type="label" labelfor="2"/>
+                     <cell type="field" id="2" name="number" uitype="text"/>
+                 </row>
+            </rows>
+        </viewdef>
     </viewdefs>
 </viewset>

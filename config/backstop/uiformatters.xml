@@ -45,6 +45,46 @@
     <field type="numeric" size="6" inc="true"/>
   </format>
 
+  <!--
+    Herbarium of Saint Petersburg State University catalog numbers.
+    One format per herbarium collection. Choose the format of a collection in
+    System Configuration → Collection → Catalog Number Format.
+  -->
+  <format system="false" name="LECB" class="edu.ku.brc.specify.datamodel.CollectionObject" fieldname="catalogNumber">
+    <autonumber>edu.ku.brc.specify.dbsupport.CollectionAutoNumber</autonumber>
+    <field type="constant" size="4" value="LECB"/>
+    <field type="separator" size="1" value=" "/>
+    <field type="numeric" size="7" inc="true"/>
+  </format>
+
+  <format system="false" name="LECB B" class="edu.ku.brc.specify.datamodel.CollectionObject" fieldname="catalogNumber">
+    <autonumber>edu.ku.brc.specify.dbsupport.CollectionAutoNumber</autonumber>
+    <field type="constant" size="6" value="LECB B"/>
+    <field type="separator" size="1" value=" "/>
+    <field type="numeric" size="6" inc="true"/>
+  </format>
+
+  <format system="false" name="LECB A" class="edu.ku.brc.specify.datamodel.CollectionObject" fieldname="catalogNumber">
+    <autonumber>edu.ku.brc.specify.dbsupport.CollectionAutoNumber</autonumber>
+    <field type="constant" size="6" value="LECB A"/>
+    <field type="separator" size="1" value=" "/>
+    <field type="numeric" size="6" inc="true"/>
+  </format>
+
+  <format system="false" name="LECB F" class="edu.ku.brc.specify.datamodel.CollectionObject" fieldname="catalogNumber">
+    <autonumber>edu.ku.brc.specify.dbsupport.CollectionAutoNumber</autonumber>
+    <field type="constant" size="6" value="LECB F"/>
+    <field type="separator" size="1" value=" "/>
+    <field type="numeric" size="6" inc="true"/>
+  </format>
+
+  <format system="false" name="LECB L" class="edu.ku.brc.specify.datamodel.CollectionObject" fieldname="catalogNumber">
+    <autonumber>edu.ku.brc.specify.dbsupport.CollectionAutoNumber</autonumber>
+    <field type="constant" size="6" value="LECB L"/>
+    <field type="separator" size="1" value=" "/>
+    <field type="numeric" size="6" inc="true"/>
+  </format>
+
   <format system="true" name="CatalogNumberNumeric" class="edu.ku.brc.specify.datamodel.CollectionObject" fieldname="catalogNumber" default="false">
     <autonumber>edu.ku.brc.specify.dbsupport.CollectionAutoNumber</autonumber>
     <external>edu.ku.brc.specify.ui.CatalogNumberUIFieldFormatter</external>

@@ -40,6 +40,7 @@ import { ProtectedTree } from '../Permissions/PermissionDenied';
 import { userPreferences } from '../Preferences/userPreferences';
 import { NotFoundView } from '../Router/NotFoundView';
 import { formatUrl } from '../Router/queryString';
+import { CatalogueOfLifeTreeButton } from '../CatalogueOfLife';
 import { TreeViewActions } from './Actions';
 import { CreateTree } from './CreateTree';
 import type { Row } from './helpers';
@@ -368,6 +369,13 @@ function TreeView<TREE_NAME extends AnyTree['tableName']>({
           onFocusPath={currentStates.focusPath[1]}
         />
         {tableName === 'GeologicTimePeriod' ? <ChronoChart /> : undefined}
+        {tableName === 'Taxon' ? (
+          <CatalogueOfLifeTreeButton
+            initialQuery={lastFocusedRow?.fullName ?? undefined}
+            treeDefinitionId={treeDefinition.id}
+            onImported={(): void => globalThis.location.reload()}
+          />
+        ) : undefined}
         <Button.Icon
           aria-pressed={isSplit}
           disabled={!canSplit}
