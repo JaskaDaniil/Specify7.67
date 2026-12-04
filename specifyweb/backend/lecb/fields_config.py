@@ -99,6 +99,11 @@ FIELDS = {
             "name": "Label transcription",
             "desc": "Full text of the original label exactly as written.",
         },
+        "text5": {
+            "name": "Duplicate numbers in other herbaria",
+            "desc": "Catalog numbers of the duplicates in other herbaria, each with "
+                    "the herbarium acronym, e.g. LE 01012345; MW 0123456.",
+        },
         "remarks": {"name": "Remarks", "desc": "Other information about the specimen."},
         "exsiccataItems": {"name": "Exsiccatae", "desc": "Exsiccata (replicated collection) the specimen belongs to."},
         "collectionObjectCitations": {

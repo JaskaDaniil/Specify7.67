@@ -20,7 +20,7 @@ def _set_string(Splocaleitemstr, item, relation, text):
         Splocaleitemstr.objects.create(**{relation: item}, language="en", text=text)
 
 
-def apply_field_config(apps):
+def apply_field_config(apps, only=None):
     Discipline = apps.get_model("specify", "Discipline")
     Splocalecontaineritem = apps.get_model("specify", "Splocalecontaineritem")
     Splocaleitemstr = apps.get_model("specify", "Splocaleitemstr")
@@ -28,6 +28,8 @@ def apply_field_config(apps):
     for discipline in Discipline.objects.all():
         for table, fields in FIELDS.items():
             for field, config in fields.items():
+                if only is not None and field not in only.get(table, ()):
+                    continue
                 items = Splocalecontaineritem.objects.filter(
                     container__discipline=discipline,
                     container__schematype=0,
