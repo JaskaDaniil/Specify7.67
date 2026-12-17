@@ -53,12 +53,12 @@ Data come from the open [ChecklistBank API](https://api.checklistbank.org). By d
 
   | Mode | Use | Contents |
   |---|---|---|
-  | **Label** | New acquisitions | Taxon with author, locality, coordinates, habitat, substrate, Leg., Det., barcode |
-  | **Sticker** | Specimens that already have a paper label | Barcode and catalog number |
+  | **Label** | New acquisitions | Collection caption, catalog number, taxon with author, location with coordinates, biotope, substrate, date, GenBank, field no., Leg., Det. |
+  | **Sticker** | Specimens that already have a paper label | "Herbarium LECB …", barcode and catalog number |
 
-- Paper formats: A4 sheet (2 labels or 4 stickers per row) and label printers 58×40, 58×30 and 40×25 mm.
-- Barcodes are **Code 39** with the full catalog number.
-- Dates uses Roman months: `12 VI 1925`, `VI 1925`, `1925`.
+- Layouts follow the herbarium templates: labels 2 × 4 per A4 (97 × 65 mm, Times New Roman), stickers 4 × 10 per A4; label printers 58×40, 58×30 and 40×25 mm.
+- Barcodes are **Code 128** with the full catalog number.
+- Dates: `11.07.2007`, `07.2007`, `2007`.
 
 Labels are a plain HTML page printed by the browser.
 
@@ -112,7 +112,7 @@ No new dependencies were added to Specify.
 
 ## Tests
 
-Unit tests cover the ChecklistBank client (with a fake HTTP session), name parsing, label dates and Code 39 barcodes:
+Unit tests cover the ChecklistBank client (with a fake HTTP session), name parsing, label dates and Code 128 barcodes:
 
 The production image does not include pytest, so install it into the running container first:
 

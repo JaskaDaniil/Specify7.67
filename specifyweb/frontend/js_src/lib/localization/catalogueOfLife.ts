@@ -226,8 +226,8 @@ export const catalogueOfLifeText = createDictionary({
     'ru-ru': 'Что печатать',
   },
   printFullLabels: {
-    'en-us': 'Full herbarium labels (new acquisitions)',
-    'ru-ru': 'Полные гербарные этикетки (новые поступления)',
+    'en-us': 'Herbarium labels, 8 per A4 sheet (new acquisitions)',
+    'ru-ru': 'Гербарные этикетки, 8 на листе A4 (новые поступления)',
   },
   printBarcodes: {
     'en-us': 'Barcode stickers only (specimens that already have labels)',
@@ -258,8 +258,8 @@ export const catalogueOfLifeText = createDictionary({
     'ru-ru': 'Формат наклеек',
   },
   stickerA4: {
-    'en-us': 'A4 sheet, 4 per row (ordinary printer)',
-    'ru-ru': 'Лист A4, по 4 в ряд (обычный принтер)',
+    'en-us': 'A4 sheet, 4 × 10 stickers (ordinary printer)',
+    'ru-ru': 'Лист A4, 4 × 10 наклеек (обычный принтер)',
   },
   stickerRoll: {
     'en-us': 'Label printer {size:string} mm, one sticker per label',

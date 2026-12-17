@@ -28,7 +28,7 @@ def labels(request):
      * recordset=ID          a record set of collection objects
      * catalog_numbers=...   catalog numbers, one per line or comma separated
     mode=label|barcode      full herbarium labels (default) or barcode stickers
-    size=a4|58x40|58x30|40x25  sticker format for barcodes (sheet or label printer)
+    size=a4|58x40|58x30|40x25  sticker format (A4 or label printer)
     """
 
     collection = request.specify_collection
@@ -61,7 +61,7 @@ def labels(request):
         )
         .prefetch_related(
             'determinations__taxon', 'determinations__determiner',
-            'collectingevent__collectors__agent',
+            'collectingevent__collectors__agent', 'dnasequences',
         )
         .order_by('catalognumber', 'id')
     )
